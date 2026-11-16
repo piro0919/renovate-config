@@ -38,18 +38,17 @@ major を通せないことがある。その場合は `legacy` を使う。mino
 - Regenerates npm lock files with npm 10 (`constraints.npm: "<11"`), unless the repo sets `engines.npm` itself
 - Bumps version ranges in `package.json` (`rangeStrategy: "bump"`)
 - Widens `peerDependencies` instead of bumping them (`rangeStrategy: "widen"`)
-- Holds the majors of `eslint`, `@eslint/js`, `stylelint` and `stylelint-config-*`
+- Puts ESLint and stylelint majors, with their plugins and configs, in groups of their own
 - Never touches `engines` (`engines.node` is raised by hand)
 
-### Why ESLint and stylelint majors are held
+### Why ESLint and stylelint get their own groups
 
 All majors that are not in a framework group share one "other major updates" PR,
-so one update that cannot pass fails the whole group. ESLint 10 removed
-`context.getFilename` and friends, which `eslint-plugin-react` and
+so one update that cannot pass fails the whole group. A linter major only
+installs together with the plugins and configs that peer on it, and ESLint 10
+removed `context.getFilename` and friends, which `eslint-plugin-react` and
 `eslint-plugin-import` still call, so lint dies before checking a single file.
-The new majors of the stylelint shareable configs require stylelint 18. With
-these held, the rest of each group can merge. Remove the rule once the plugins
-support ESLint 10.
+In their own PRs these wait for upstream without holding back anything else.
 
 ### Why engines are left alone
 

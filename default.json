@@ -111,10 +111,20 @@
       "fetchChangeLogs": "off"
     },
     {
-      "description": "ESLint 10 breaks eslint-plugin-react and eslint-plugin-import, which still call the context methods it removed, and stylelint 18 is required by the new majors of its shareable configs. Either one in the other major group failed the whole group, holding back every unrelated major with it. Hold these until the plugins catch up.",
-      "matchPackageNames": ["eslint", "@eslint/js", "stylelint", "stylelint-config-*"],
+      "description": "A linter major only installs together with the plugins and configs that peer on it, and ESLint 10 still breaks eslint-plugin-react and eslint-plugin-import. Inside the other major group one of them failed the whole group, holding back every unrelated major with it. Each linter family gets its own PR, which passes on its own once the plugins catch up.",
+      "groupName": "ESLint major",
+      "matchPackageNames": ["eslint", "@eslint/**", "eslint-plugin-*", "eslint-config-*", "@typescript-eslint/**", "typescript-eslint"],
       "matchUpdateTypes": ["major"],
-      "enabled": false
+      "labels": ["dependencies", "major-update"],
+      "automerge": false
+    },
+    {
+      "description": "See the ESLint rule above. stylelint plugins and configs peer on a stylelint major, so they move together.",
+      "groupName": "stylelint major",
+      "matchPackageNames": ["stylelint", "stylelint-*", "@stylistic/stylelint-*"],
+      "matchUpdateTypes": ["major"],
+      "labels": ["dependencies", "major-update"],
+      "automerge": false
     },
     {
       "description": "Raising engines.node to the newest release locks out every machine and build image still on the current LTS, and with engine-strict the install itself stops. The engines range is a support promise to change by hand, not something to follow upstream releases.",
