@@ -130,6 +130,12 @@
       "description": "Raising engines.node to the newest release locks out every machine and build image still on the current LTS, and with engine-strict the install itself stops. The engines range is a support promise to change by hand, not something to follow upstream releases.",
       "matchDepTypes": ["engines"],
       "enabled": false
+    },
+    {
+      "description": "With engines held, a Node major in .nvmrc or the CI setup-node step alone ran CI on a Node that a pinned engines.node rejects, and npm stopped with EBADENGINE. A Node major moves engines, version files and CI together, so it is made by hand.",
+      "matchDepNames": ["node"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
     }
   ]
 }

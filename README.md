@@ -39,7 +39,7 @@ major を通せないことがある。その場合は `legacy` を使う。mino
 - Bumps version ranges in `package.json` (`rangeStrategy: "bump"`)
 - Widens `peerDependencies` instead of bumping them (`rangeStrategy: "widen"`)
 - Puts ESLint and stylelint majors, with their plugins and configs, in groups of their own
-- Never touches `engines` (`engines.node` is raised by hand)
+- Never touches `engines` (`engines.node` is raised by hand), and leaves Node majors to be made by hand
 
 ### Why ESLint and stylelint get their own groups
 
@@ -56,6 +56,12 @@ Renovate bumped `engines.node` to `>=26` as soon as Node 26 shipped. Machines an
 build images still on Node 24 then warned on install, and repos with
 `engine-strict=true` in `.npmrc` failed to install at all. The engines range is
 what the project promises to support, so it changes by hand.
+
+A Node major is held for the same reason. With engines left alone, Renovate
+still raised `.nvmrc` and the CI `node-version` to 26, and a repo pinning
+`engines.node` to an exact 24 release failed `npm ci` with `EBADENGINE`. A Node
+major moves engines, version files and CI together, so it is one manual change.
+Minor and patch releases of Node still update automatically.
 
 ### Why peers widen
 
