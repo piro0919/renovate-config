@@ -109,6 +109,17 @@
       "description": "secretlint's release notes quote sample MongoDB connection strings from its test fixtures. Pasted into a PR body, they trip GitHub secret scanning in every repository that uses it.",
       "matchPackageNames": ["secretlint", "@secretlint/**"],
       "fetchChangeLogs": "off"
+    },
+    {
+      "description": "ESLint 10 breaks eslint-plugin-react and eslint-plugin-import, which still call the context methods it removed, and stylelint 18 is required by the new majors of its shareable configs. Either one in the other major group failed the whole group, holding back every unrelated major with it. Hold these until the plugins catch up.",
+      "matchPackageNames": ["eslint", "@eslint/js", "stylelint", "stylelint-config-*"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    },
+    {
+      "description": "Raising engines.node to the newest release locks out every machine and build image still on the current LTS, and with engine-strict the install itself stops. The engines range is a support promise to change by hand, not something to follow upstream releases.",
+      "matchDepTypes": ["engines"],
+      "enabled": false
     }
   ]
 }
