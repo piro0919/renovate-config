@@ -1,0 +1,12 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "For private repositories. Same as default, but a major update waits for a tick on the Dependency Dashboard before Renovate opens its PR.",
+  "extends": ["github>piro0919/renovate-config"],
+  "packageRules": [
+    {
+      "description": "Private repositories pay for Actions minutes. A major PR never automerges, so it sat open and re-ran CI on every rebase: in 2026-11 Renovate's PRs used about 1,100 of the 1,867 private minutes. Approval keeps the update listed on the dashboard without opening a PR until it is wanted.",
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true
+    }
+  ]
+}

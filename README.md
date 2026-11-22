@@ -28,6 +28,19 @@ major を通せないことがある。その場合は `legacy` を使う。mino
 
 土台ごと作り直したら `github>piro0919/renovate-config` に戻す。
 
+## Private preset
+
+For private repositories, which pay for Actions minutes. Everything in the default preset stays,
+but a major update waits for a tick on the Dependency Dashboard before Renovate opens its PR.
+Major PRs never automerge, so without this they sat open and re-ran CI on every rebase.
+
+```json
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["github>piro0919/renovate-config:private"]
+}
+```
+
 ## What it does
 
 - Runs on weekends (Asia/Tokyo), and leaves open PRs alone on weekdays (`updateNotScheduled: false`) so every push to the base branch does not rebase them and rerun CI
