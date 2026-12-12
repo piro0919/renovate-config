@@ -1,12 +1,41 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "For private repositories. Same as default, but a major update waits for a tick on the Dependency Dashboard before Renovate opens its PR.",
-  "extends": ["github>piro0919/renovate-config"],
+  "description": "For private repositories. Same as default, but Renovate works on one Saturday-morning window, puts every non-major update in one PR, and a major update waits for a tick on the Dependency Dashboard before Renovate opens its PR.",
+  "extends": [
+    "github>piro0919/renovate-config"
+  ],
   "packageRules": [
     {
+      "description": "Every Renovate PR re-runs CI each time it is rebased, and private repositories pay for Actions minutes. With four PRs open over a whole weekend, every push to main rebuilt all four, and each automerge pushed the rest behind and rebuilt them again: in 2026-12-01..12 Renovate used about 1,170 of 2,070 private minutes, kyotakun alone 539. One PR per week and a nine-hour Saturday-morning window (no rebases outside it, since updateNotScheduled is false) keep it to one CI run per repository per week in the usual case.",
+      "groupName": "all non-major",
+      "groupSlug": "all-non-major",
+      "matchPackageNames": [
+        "*"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "pin",
+        "digest"
+      ],
+      "automerge": true
+    },
+    {
       "description": "Private repositories pay for Actions minutes. A major PR never automerges, so it sat open and re-ran CI on every rebase: in 2026-11 Renovate's PRs used about 1,100 of the 1,867 private minutes. Approval keeps the update listed on the dashboard without opening a PR until it is wanted.",
-      "matchUpdateTypes": ["major"],
+      "matchUpdateTypes": [
+        "major"
+      ],
       "dependencyDashboardApproval": true
     }
-  ]
+  ],
+  "schedule": [
+    "* 0-8 * * 6"
+  ],
+  "prConcurrentLimit": 2,
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": [
+      "* 0-8 1 * *"
+    ]
+  }
 }

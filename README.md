@@ -30,9 +30,15 @@ major を通せないことがある。その場合は `legacy` を使う。mino
 
 ## Private preset
 
-For private repositories, which pay for Actions minutes. Everything in the default preset stays,
-but a major update waits for a tick on the Dependency Dashboard before Renovate opens its PR.
-Major PRs never automerge, so without this they sat open and re-ran CI on every rebase.
+For private repositories, which pay for Actions minutes. Everything in the default preset stays, except:
+
+- Renovate works only on Saturday before 9am (Asia/Tokyo), not the whole weekend. Outside that window it does not rebase open PRs, so a push to the base branch costs no Renovate CI run
+- Every minor, patch, pin and digest update goes in one PR (`all non-major`), so one CI run covers them. Separate PRs rebuilt each other: each automerge left the rest behind the base branch, and Renovate rebased and re-tested them all
+- At most two Renovate PRs are open at once (`prConcurrentLimit`)
+- Lock file maintenance runs on the first day of the month, not every Monday
+- A major update waits for a tick on the Dependency Dashboard before Renovate opens its PR. Major PRs never automerge, so without this they sat open and re-ran CI on every rebase
+
+In 2026-12-01..12, before these changes, Renovate PRs used about 1,170 of the 2,070 Actions minutes across the private repositories.
 
 ```json
 {
